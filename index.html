@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy Birthday - Sinta Anugrah Wati</title>
+    <style>
+      :root {
+        --bg: #081523; /* Dark */
+        --bg2: #020a13;
+        --card: rgba(10, 28, 43, 0.72);
+
+        --text: #c6d7e0;
+        --muted: rgba(191, 226, 244, 0.7);
+        --accent: #2aa7ff;
+        --accent2: #4fd0ff;
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          "Apple Color Emoji",
+          "Segoe UI Emoji";
+        color: var(--text);
+        background:
+          radial-gradient(1000px 600px at 10% 10%, #e8f7ff 0%, transparent 60%),
+          linear-gradient(135deg, var(--bg) 0%, var(--bg2) 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .wrap {
+        width: min(1040px, 100%);
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 18px;
+      }
+
+      @media (max-width: 900px) {
+        .wrap {
+          grid-template-columns: 1fr;
+        }
+        .gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .slot {
+          height: 140px;
+        }
+      }
+
+      @media (max-width: 430px) {
+        .gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .slot {
+          height: 120px;
+          border-radius: 14px;
+        }
+        .title {
+          font-size: clamp(26px, 7vw, 40px);
+        }
+        .subtitle {
+          font-size: 14px;
+        }
+      }
+
+      .hero {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        box-shadow: var(--shadow);
+        border-radius: var(--radius);
+        padding: 22px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero:before {
+        content: "";
+        position: absolute;
+        inset: -40px -40px auto -40px;
+        height: 160px;
+        background: linear-gradient(
+          90deg,
+          rgba(42, 167, 255, 0.25),
+          rgba(79, 208, 255, 0.08),
+          transparent
+        );
+        transform: rotate(-6deg);
+        pointer-events: none;
+      }
+
+      .title {
+        margin: 0;
+        font-size: clamp(28px, 4.2vw, 46px);
+        letter-spacing: 0.2px;
+        line-height: 1.05;
+      }
+
+      .subtitle {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: clamp(14px, 1.6vw, 18px);
+      }
+
+      .badge-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 999px;
+        background: rgba(42, 167, 255, 0.12);
+        border: 1px solid rgba(42, 167, 255, 0.22);
+        color: var(--text);
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      .spark {
+        width: 10px;
+        height: 10px;
+        background: radial-gradient(
+          circle at 30% 30%,
+          #fff,
+          var(--accent2) 55%,
+          var(--accent) 100%
+        );
+        border-radius: 50%;
+        box-shadow: 0 0 18px rgba(42, 167, 255, 0.45);
+      }
+
+      .gallery {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .slot {
+        border-radius: 16px;
+        border: 2px dashed rgba(42, 167, 255, 0.35);
+        background: rgba(255, 255, 255, 0.55);
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .slot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: none;
+      }
+
+      .slot.filled img {
+        display: block;
+      }
+
+      .slot .placeholder {
+        text-align: center;
+        color: rgba(11, 42, 58, 0.65);
+        padding: 8px;
+        font-weight: 600;
+        font-size: 13px;
+        line-height: 1.2;
+      }
+
+      .slot.filled .placeholder {
+        display: none;
+      }
+
+      .slot .remove {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        border: 0;
+        background: rgba(11, 42, 58, 0.55);
+        color: #fff;
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+
+      .slot.filled .remove {
+        display: flex;
+      }
+
+      .btnLink {
+        display: inline-flex;
+      }
+
+      .side {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        box-shadow: var(--shadow);
+        border-radius: var(--radius);
+        padding: 18px;
+      }
+
+      .section-title {
+        margin: 0 0 12px;
+        font-size: 18px;
+        letter-spacing: 0.2px;
+      }
+
+      .card {
+        background: rgba(4, 22, 40, 0.55);
+        border: 1px solid rgba(42, 167, 255, 0.28);
+        border-radius: 16px;
+        padding: 14px;
+      }
+
+.card *{ color: #ffd84d; }
+
+
+      .field-label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: rgba(11, 42, 58, 0.9);
+        font-size: 13px;
+      }
+
+      input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        border-radius: 12px;
+        border: 1px solid rgba(42, 167, 255, 0.28);
+        background: rgba(255, 255, 255, 0.75);
+        cursor: pointer;
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+
+      button {
+        border: 0;
+        cursor: pointer;
+        border-radius: 14px;
+        padding: 10px 12px;
+        font-weight: 800;
+        background: linear-gradient(
+          135deg,
+          var(--accent) 0%,
+          var(--accent2) 100%
+        );
+        color: #eff6fc;
+        box-shadow: 0 10px 24px rgba(42, 167, 255, 0.25);
+      }
+
+      button.secondary {
+        background: rgba(42, 167, 255, 0.12);
+        border: 1px solid rgba(42, 167, 255, 0.25);
+        color: var(--text);
+        box-shadow: none;
+      }
+
+      .note {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      .footer-text {
+        margin-top: 14px;
+        color: rgba(11, 42, 58, 0.8);
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      .small-links {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .progress {
+        margin-top: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: rgba(42, 167, 255, 0.15);
+        overflow: hidden;
+        border: 1px solid rgba(42, 167, 255, 0.18);
+      }
+
+      .bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(
+          90deg,
+          var(--accent) 0%,
+          var(--accent2) 100%
+        );
+        transition: width 0.2s ease;
+      }
+
+      /* Hearts animation */
+      #hearts{
+        position:absolute;
+        inset:0;
+        pointer-events:none;
+        z-index:0;
+      }
+      #hearts .heart{
+        position:absolute;
+        top: 100%;
+        left: var(--x);
+        color: rgba(79,208,255,.95);
+        font-size: var(--size);
+        transform: translate(-50%, 0) rotate(0deg);
+        opacity: .95;
+        animation: floatUp var(--dur) linear forwards;
+        filter: drop-shadow(0 6px 10px rgba(42,167,255,.25));
+      }
+      @keyframes floatUp{
+        0%{ transform: translate(-50%, 0) scale(1) rotate(0deg); opacity: .95; }
+        70%{ opacity: .9; }
+        100%{ transform: translate(-50%, -120vh) scale(.9) rotate(25deg); opacity: 0; }
+      }
+
+      /* Keep content above hearts */
+      .hero > *{ position: relative; z-index: 1; }
+
+      /* Music */
+      .music-bar{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+      .music-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px;border-radius:16px;font-weight:900;border:1px solid rgba(42,167,255,0.25);background:rgba(42,167,255,0.12);color:var(--text);cursor:pointer;user-select:none}
+      .music-btn.primary{background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);border:0;box-shadow:0 14px 40px rgba(164, 208, 239, 0.25);color:#dfe6eb}
+      .music-meta{font-size:13px;color:var(--muted);font-weight:700}
+      .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero" aria-label="Ucapan ulang tahun">
+        <div aria-hidden="true" style="height: 0"></div>
+
+        <!-- Animated love hearts -->
+        <div id="hearts" aria-hidden="true"></div>
+
+        <script>
+          // Auto-load 4 foto dari folder ./foto (kalau ada)
+          // Catatan: browser hanya akan menampilkan gambar jika file benar-benar ada di folder.
+          (function(){
+            const files = [
+              'square_images/square_image_1.png',
+              'square_images/square_image_2.png',
+              'square_images/square_image_3.png',
+              'square_images/square_image_4.png'
+            ];
+            window.__preloadPhotos = files;
+          })();
+        </script>
+
+
+        <h1 class="title">
+          Happy Birthday<br /><span style="color: var(--accent)">Sinta</span>
+          Anugrah Wati
+        </h1>
+        <p class="subtitle">
+          Happy <b>sweet seventeen</b>. Semoga panjang umur, sehat selalu, dan semua
+          mimpi tercapai!
+        </p>
+
+        <div class="badge-row" aria-label="Info ulang tahun">
+          <span class="badge"
+            ><span class="spark"></span>🎉 Pesta kecil, kebahagiaan besar</span
+          >
+          <span class="badge"
+            ><span class="spark"></span>💙 Tema LightBlue</span
+          >
+        </div>
+
+        <div class="music-bar" aria-label="Pemutar musik">
+          <button id="musicToggle" type="button" class="music-btn primary" aria-label="Putar musik">
+            🔊 <span id="musicLabel">Play Musik</span>
+          </button>
+          <div class="music-meta" id="musicMeta">Sempurna - Andra and the Backbone</div>
+          <span class="sr-only">Klik tombol untuk memulai musik</span>
+          <audio id="bgAudio" preload="auto">
+            <source src="song/Andra & The Backbone - Sempurna (SPOTISAVER).mp3" type="audio/mpeg" />
+          </audio>
+
+          <div style="width:100%"></div>
+          <div class="music-bar" style="margin-top:8px; padding-left:0; align-items:center">
+            <label class="sr-only" for="songSelect">Pilih lagu</label>
+            <select id="songSelect" style="border-radius:16px;padding:12px 14px;border:1px solid rgba(42,167,255,0.25);background:rgba(42,167,255,0.12);color:var(--text);font-weight:900;cursor:pointer;outline:none;">
+              <option value="0">1/1 - Sempurna</option>
+            </select>
+
+
+
+            <button type="button" id="songPrev" class="music-btn" aria-label="Lagu sebelumnya">⏮</button>
+            <button type="button" id="songNext" class="music-btn" aria-label="Lagu berikutnya">⏭</button>
+            <div class="music-meta" id="songListLabel" style="margin-left:6px">1/1</div>
+
+          </div>
+
+        </div>
+
+        <div class="gallery" id="gallery" aria-label="Galeri foto (maks 4)">
+          <!-- 4 slots -->
+          <div class="slot" data-index="0">
+            <img alt="Foto 1" />
+            <div class="placeholder">
+              Foto 1<br /><span style="font-weight: 600; opacity: 0.8"
+                >(upload di kanan)</span
+              >
+            </div>
+            <button class="remove" type="button" aria-label="Hapus foto 1">
+              ×
+            </button>
+          </div>
+          <div class="slot" data-index="1">
+            <img alt="Foto 2" />
+            <div class="placeholder">Foto 2</div>
+            <button class="remove" type="button" aria-label="Hapus foto 2">
+              ×
+            </button>
+          </div>
+          <div class="slot" data-index="2">
+            <img alt="Foto 3" />
+            <div class="placeholder">Foto 3</div>
+            <button class="remove" type="button" aria-label="Hapus foto 3">
+              ×
+            </button>
+          </div>
+          <div class="slot" data-index="3">
+            <img alt="Foto 4" />
+            <div class="placeholder">Foto 4</div>
+            <button class="remove" type="button" aria-label="Hapus foto 4">
+              ×
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <aside class="side" aria-label="Upload foto">
+
+        <h2 class="section-title">Masukkan Foto (maks 4)</h2>
+
+        <div class="note" style="margin-top: 0">
+          Mau lihat ucapan puisinya? Klik tombol di bawah ini.
+        </div>
+
+        <div class="btn-row" style="margin-top: 10px">
+          <a class="btnLink" href="masuk.html" style="text-decoration: none">
+            <button type="button" class="secondary">💙 Buka Ucapan</button>
+          </a>
+        </div>
+
+        <div class="card">
+          <label class="field-label" for="photoInput"
+            >Pilih hingga 4 foto</label
+          >
+          <input id="photoInput" type="file" accept="image/*" multiple />
+
+          <div class="btn-row">
+            <button id="autoFillBtn" type="button" class="secondary">
+              Isi Otomatis
+            </button>
+            <button id="clearBtn" type="button" class="secondary">
+              Hapus Semua
+            </button>
+          </div>
+
+          <div class="progress" aria-label="Progress upload">
+            <div class="bar" id="bar"></div>
+          </div>
+
+          <div class="note">
+            Foto akan ditampilkan sebagai preview di galeri.<br />
+            File tidak diunggah ke server (semua terjadi di browser).
+          </div>
+
+          <div class="footer-text">Siap dibuat spesial untuk Sinta 💙</div>
+          <div class="small-links">
+            Tip: klik tombol × untuk menghapus satu foto.
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script>
+      const input = document.getElementById("photoInput");
+      const autoFillBtn = document.getElementById("autoFillBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const gallery = document.getElementById("gallery");
+      const bar = document.getElementById("bar");
+
+      const slots = Array.from(gallery.querySelectorAll(".slot"));
+
+      // State: store dataURLs for previews
+      let photos = [null, null, null, null];
+
+      function spawnHearts(){
+        const host = document.getElementById('hearts');
+        if(!host) return;
+        // limit number of simultaneous hearts
+        if(host.childElementCount > 40) return;
+
+        const count = 6;
+        const frag = document.createDocumentFragment();
+        for(let i=0;i<count;i++){
+          const el = document.createElement('div');
+          el.className = 'heart';
+          const x = Math.random()*100;
+          const size = 14 + Math.random()*18; // px
+          const dur = 3.5 + Math.random()*1.5; // s
+          el.style.setProperty('--x', x + '%');
+          el.style.setProperty('--size', size + 'px');
+          el.style.setProperty('--dur', dur + 's');
+          el.textContent = '❤';
+          // Remove after animation
+          setTimeout(()=>{ el.remove(); }, (dur*1000)+100);
+          frag.appendChild(el);
+        }
+        host.appendChild(frag);
+      }
+
+
+      // Auto-load dari folder ./foto (langsung tampil tanpa upload)
+      if (Array.isArray(window.__preloadPhotos)) {
+        for (let i = 0; i < 4; i++) {
+          const u = window.__preloadPhotos[i];
+          if (u) photos[i] = u;
+        }
+      }
+
+
+      function updateUI() {
+        // Spawn hearts (lightweight)
+        spawnHearts();
+
+        slots.forEach((slot, idx) => {
+          const img = slot.querySelector("img");
+          const filled = !!photos[idx];
+          slot.classList.toggle("filled", filled);
+          if (filled) {
+            img.src = photos[idx];
+          } else {
+            img.removeAttribute("src");
+          }
+        });
+
+        const filledCount = photos.filter(Boolean).length;
+        const pct = (filledCount / 4) * 100;
+        bar.style.width = pct + "%";
+      }
+
+
+
+      function setPhotoAtFirstEmpty(dataURL) {
+        const i = photos.findIndex((p) => p === null);
+        if (i === -1) return false;
+        photos[i] = dataURL;
+        updateUI();
+        return true;
+      }
+
+      function readFiles(files) {
+        const fileArr = Array.from(files).filter((f) =>
+          f.type.startsWith("image/"),
+        );
+        const limited = fileArr.slice(0, 4);
+
+        if (!limited.length) return Promise.resolve([]);
+
+        return Promise.all(
+          limited.map(
+            (file) =>
+              new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+              }),
+          ),
+        );
+      }
+
+      async function fillFromInput() {
+        const files = input.files;
+        if (!files || files.length === 0) return;
+
+        const dataURLs = await readFiles(files);
+        if (!dataURLs.length) return;
+
+        // If there are existing photos, fill remaining empty slots
+        let added = 0;
+        for (const url of dataURLs) {
+          const ok = setPhotoAtFirstEmpty(url);
+          if (!ok) break;
+          added++;
+        }
+
+        // reset input so user can re-select same files if needed
+        input.value = "";
+      }
+
+      autoFillBtn.addEventListener("click", fillFromInput);
+
+      input.addEventListener("change", async () => {
+        // auto-fill on change for convenience
+        await fillFromInput();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        photos = [null, null, null, null];
+        updateUI();
+        input.value = "";
+      });
+
+      slots.forEach((slot, idx) => {
+        const removeBtn = slot.querySelector(".remove");
+        removeBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          photos[idx] = null;
+          updateUI();
+        });
+      });
+
+      // Music play/pause (autoplay diblokir; harus klik tombol)
+      const musicToggle = document.getElementById('musicToggle');
+      const musicLabel = document.getElementById('musicLabel');
+      const bgAudio = document.getElementById('bgAudio');
+      const songSelect = document.getElementById('songSelect');
+      const songPrevBtn = document.getElementById('songPrev');
+      const songNextBtn = document.getElementById('songNext');
+      const songListLabel = document.getElementById('songListLabel');
+
+      const songs = [
+        { label: 'Sempurna - Andra and the Backbone', src: 'song/Andra & The Backbone - Sempurna (SPOTISAVER).mp3' },
+      ];
+
+
+
+      function setSongByIndex(idx, {autoplay=false} = {}){
+        if(!bgAudio) return;
+        const i = Math.max(0, Math.min(songs.length - 1, idx));
+        bgAudio.src = songs[i].src;
+        if(songListLabel) songListLabel.textContent = `${i+1}/${songs.length}`;
+        const musicMeta = document.getElementById('musicMeta');
+        if(musicMeta) musicMeta.textContent = songs[i].label;
+        if(songSelect) songSelect.value = String(i);
+
+        if(autoplay){
+          bgAudio.play().then(()=>{}).catch(()=>{});
+        }
+      }
+
+      function syncMusicUI(isPlaying){
+        if(musicLabel){
+          musicLabel.textContent = isPlaying ? 'Pause Musik' : 'Play Musik';
+        }
+      }
+
+      if(musicToggle && bgAudio){
+        // init label
+        setSongByIndex(0);
+        syncMusicUI(false);
+
+        // Pastikan berhenti saat lagu selesai (no loop) 
+        bgAudio.loop = false;
+
+
+        if(songSelect){
+          songSelect.addEventListener('change', async () => {
+            const idx = Number(songSelect.value);
+            setSongByIndex(idx);
+            // kalau sedang play, lanjut putar lagu terpilih
+            if(!bgAudio.paused){
+              await bgAudio.play().catch(()=>{});
+            }
+          });
+        }
+
+        if(songPrevBtn){
+          songPrevBtn.addEventListener('click', () => {
+            const cur = Number(songSelect?.value ?? 0);
+            const next = (cur - 1 + songs.length) % songs.length;
+            setSongByIndex(next, {autoplay: !bgAudio.paused});
+          });
+        }
+
+        if(songNextBtn){
+          songNextBtn.addEventListener('click', () => {
+            const cur = Number(songSelect?.value ?? 0);
+            const next = (cur + 1) % songs.length;
+            setSongByIndex(next, {autoplay: !bgAudio.paused});
+          });
+        }
+
+        // play/pause
+        musicToggle.addEventListener('click', async () => {
+          try{
+            if(bgAudio.paused){
+              await bgAudio.play();
+              syncMusicUI(true);
+            }else{
+              bgAudio.pause();
+              syncMusicUI(false);
+            }
+          }catch(e){
+            // abaikan error autoplay/permission
+          }
+        });
+
+        bgAudio.addEventListener('pause', ()=>syncMusicUI(false));
+        bgAudio.addEventListener('play', ()=>syncMusicUI(true));
+        syncMusicUI(false);
+      }
+
+      updateUI();
+    </script>
+  </body>
+</html>
